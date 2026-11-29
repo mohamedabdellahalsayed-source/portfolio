@@ -1,14 +1,6 @@
 import { useLanguage } from '../context/useLanguage'
 
-const portrait = `${import.meta.env.BASE_URL}WhatsApp%20Image%202026-11-17%20at%202.21.06%20PM.png`
-
-const marqueeWords = [
-  'Frontend Developer',
-  'Creative Designer',
-  'Social Media Design',
-  'Media Buying',
-  'Media Buyer',
-]
+const base = import.meta.env.BASE_URL
 
 const socialLinks = [
   {
@@ -28,103 +20,96 @@ const socialLinks = [
   },
 ]
 
-function MarqueeTrack({ t }) {
-  return (
-    <div className="hero-marquee-track" aria-hidden="true">
-      {[0, 1].map((copy) => (
-        <span key={copy} className="hero-marquee-copy">
-          {marqueeWords.map((word) => (
-            <span key={word} className="hero-marquee-word">
-              <span>{t(word)}</span>
-              <span className="text-white/60">✦</span>
-            </span>
-          ))}
-        </span>
-      ))}
-    </div>
-  )
-}
-
-function SocialLinks() {
-  return (
-    <div className="hero-social-links">
-      {socialLinks.map(({ label, href, icon }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={label}
-          className="hero-social-link"
-        >
-          <img src={`${import.meta.env.BASE_URL}${icon}`} alt={label} />
-        </a>
-      ))}
-    </div>
-  )
+// الأيقونة بتتلوّن بلون النص الحالي (كريمي) مهما كان لون ملف الـ SVG
+function maskStyle(icon) {
+  const mask = `url(${base}${icon}) center / contain no-repeat`
+  return { WebkitMask: mask, mask }
 }
 
 function Hero() {
   const { t } = useLanguage()
 
   return (
-    <section className="hero-section">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
-      <div className="hero-glow" />
+    <section
+      id="home"
+      className="relative isolate mt-[var(--nav-h)] flex min-h-[calc(100dvh-var(--nav-h))] items-center overflow-hidden bg-teal text-cream"
+    >
+      <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <h1 className="hero-name" aria-label="Mohamed Abdellah">
-        Mohamed Abdellah
-      </h1>
-
-      <div className="hero-stage">
-        <div className="hero-portrait">
-          <div className="hero-portrait-glow" />
-          <img src={portrait} alt="Mohamed Abdellah" />
-        </div>
-
-        <div className="hero-intro hero-intro-left">
-          <h2 className="hero-heading">{t('I BUILD, DESIGN & ADVERTISE')}</h2>
-          <span className="hero-availability">
-            <span className="hero-availability-dot" />
+      <div className="shell py-16 sm:py-24">
+        {/* كل المحتوى في عمود واحد على الشمال (يمين في العربي) */}
+        <div className="max-w-2xl">
+          <span
+            className="hero-enter inline-flex items-center gap-2.5 rounded-full border border-cream/25 bg-cream/5 px-4 py-1.5 text-sm text-cream/90"
+            style={{ '--d': '0.05s' }}
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-cream" aria-hidden="true" />
             {t('Available for opportunities')}
           </span>
-        </div>
 
-        <div className="hero-intro hero-intro-right">
-          <h2 className="hero-heading">
-            {t('SO YOUR')} <span className="text-[#AFA9EC]">{t('BRAND')}</span>
+          <h1
+            className="hero-enter mt-6 font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl rtl:tracking-normal"
+            style={{ '--d': '0.15s' }}
+          >
+            {t('I BUILD, DESIGN & ADVERTISE')}
+          </h1>
+
+          <h2
+            className="hero-enter mt-5 font-display text-2xl font-semibold uppercase leading-snug tracking-tight sm:text-3xl rtl:tracking-normal"
+            style={{ '--d': '0.25s' }}
+          >
+            {t('SO YOUR')}{' '}
+            {/* كلمة BRAND بلون معكوس: خلفية كريمي ونص تيل */}
+            <span className="rounded-lg bg-cream px-2.5 py-0.5 text-teal">{t('BRAND')}</span>
             <br />
             {t('GETS SEEN.')}
           </h2>
-          <div className="hero-about">
-            <h3>{t('About me')}</h3>
-            <p>
+
+          <div
+            className="hero-enter mt-8 max-w-xl border-s-2 border-cream/50 ps-4"
+            style={{ '--d': '0.35s' }}
+          >
+            <h3 className="mb-1 text-sm font-bold text-cream">{t('About me')}</h3>
+            <p className="text-base leading-7 text-cream/75">
               {t(
                 "I'm Mohamed Abdellah, a frontend developer, social media designer and media buyer. I build fast, clean websites, design eye-catching content, and run Meta ads that reach the right audience."
               )}
             </p>
           </div>
+
+          <div
+            className="hero-enter mt-9 flex flex-wrap items-center gap-3"
+            style={{ '--d': '0.45s' }}
+          >
+            <a
+              href="#projects"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-cream px-6 text-sm font-bold text-teal transition duration-200 hover:-translate-y-0.5 hover:bg-cream/90"
+            >
+              {t('View My Work')}
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-cream/40 px-6 text-sm font-bold text-cream transition duration-200 hover:-translate-y-0.5 hover:border-cream hover:bg-cream/10"
+            >
+              {t('Contact Me')}
+            </a>
+          </div>
+
+          <div className="hero-enter mt-8 flex gap-3" style={{ '--d': '0.55s' }}>
+            {socialLinks.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream transition duration-200 hover:-translate-y-0.5 hover:border-cream hover:bg-cream/10"
+              >
+                <span className="h-5 w-5 bg-current" style={maskStyle(icon)} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
-
-        <div className="hero-actions">
-          <a href="#projects" className="hero-button hero-button-primary">
-            {t('View My Work')}
-          </a>
-          <a href="#contact" className="hero-button hero-button-secondary">
-            {t('Contact Me')}
-          </a>
-        </div>
-      </div>
-
-      <div className="hero-social-rail">
-        <SocialLinks />
-      </div>
-
-      <div className="hero-marquee hero-marquee-upper">
-        <MarqueeTrack t={t} />
-      </div>
-      <div className="hero-marquee hero-marquee-lower">
-        <MarqueeTrack t={t} />
       </div>
     </section>
   )

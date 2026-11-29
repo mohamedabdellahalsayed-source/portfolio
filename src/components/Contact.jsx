@@ -1,57 +1,89 @@
-import { useLanguage } from '../context/useLanguage'
+﻿import { useLanguage } from '../context/useLanguage'
+
+const base = import.meta.env.BASE_URL
+
+const emailIcon = (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+  </svg>
+)
+
+const whatsappIcon = (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 18.14h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.4.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.24-.86.85-.86 2.06 0 1.21.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.28z" />
+  </svg>
+)
+
+// أيقونة اللينكدإن من ملفك الموجود في public
+const linkedinIcon = (
+  <img src={`${base}linkedin-icon.svg`} alt="" className="h-5 w-5" />
+)
 
 function Contact() {
-    const { t } = useLanguage()
-    return (
-        <section id="contact" className="reveal py-24 px-6 max-w-2xl mx-auto text-center scroll-mt-20 bg-[#0f0f14]">      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-          {t('Get In Touch')}
-        </h2>
-        <p className="text-gray-400">
-          {t("Have an opportunity or a question? Feel free to reach out — I'd love to hear from you.")}
-        </p>
-      </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <a
-        href="mailto:mohamedabdellahalsayed@gmail.com"
-        className="bg-[#1a1b23] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300"
-        >
-        <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center text-2xl">
-            ✉️
+  const { t } = useLanguage()
+
+  const channels = [
+    {
+      key: 'email',
+      label: t('Email'),
+      value: 'mohamedabdellahalsayed@gmail.com',
+      href: 'mailto:mohamedabdellahalsayed@gmail.com',
+      icon: emailIcon,
+      external: false,
+    },
+    {
+      key: 'whatsapp',
+      label: 'WhatsApp',
+      value: '01039092343',
+      href: 'https://wa.me/201039092343',
+      icon: whatsappIcon,
+      external: true,
+    },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      value: 'Mohamed Abdellah',
+      href: 'https://www.linkedin.com/in/mohamed-abdellah-416925432',
+      icon: linkedinIcon,
+      external: true,
+    },
+  ]
+
+  return (
+    <section id="contact" className="reveal py-20 text-center sm:py-28">
+      <div className="shell">
+        {/* العنوان */}
+        <div className="mx-auto mb-12 max-w-2xl sm:mb-16">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {t('Get In Touch')}
+          </h2>
+          <p className="mt-4 text-muted">
+            {t("Have an opportunity or a question? Feel free to reach out — I'd love to hear from you.")}
+          </p>
+          <span className="mx-auto mt-5 block h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
         </div>
-        <div>
-            <h3 className="text-white font-medium mb-1">{t('Email')}</h3>
-            <p className="text-gray-400 text-sm break-all">mohamedabdellahalsayed@gmail.com</p>
+
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
+          {channels.map((c) => (
+            <a
+              key={c.key}
+              href={c.href}
+              {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="group flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_2.5rem_-0.75rem_var(--color-accent-glow)]"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent-soft transition duration-300 group-hover:bg-accent group-hover:text-white">
+                {c.icon}
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-base font-bold text-white">{c.label}</span>
+                {/* dir=ltr عشان الإيميل والرقم يتعرضوا صح في العربي */}
+                <span dir="ltr" className="mt-1 block break-all text-[13px] text-muted">
+                  {c.value}
+                </span>
+              </span>
+            </a>
+          ))}
         </div>
-        </a>
-        <a
-        href="https://wa.me/201039092343"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bg-[#1a1b23] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300"
-        >
-        <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center text-2xl">
-            💬
-        </div>
-          <div>
-            <h3 className="text-white font-medium mb-1">WhatsApp</h3>
-            <p className="text-gray-400 text-sm">01039092343</p>
-          </div>
-        </a>
-        <a
-        href="https://www.linkedin.com/in/mohamed-abdellah-416925432"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bg-[#1a1b23] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300"
-        >
-        <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center">
-            <img src={`${import.meta.env.BASE_URL}linkedin-icon.svg`} alt="LinkedIn" className="w-6 h-6" />
-        </div>
-          <div>
-            <h3 className="text-white font-medium mb-1">LinkedIn</h3>
-            <p className="text-gray-400 text-sm">Mohamed Abdellah</p>
-          </div>
-        </a>
       </div>
     </section>
   )

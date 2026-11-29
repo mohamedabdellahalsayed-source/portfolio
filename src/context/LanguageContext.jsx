@@ -80,6 +80,17 @@ const translations = {
       'لديك فرصة أو سؤال؟ يسعدني تواصلك معي.',
     Email: 'البريد الإلكتروني',
     'All rights reserved.': 'جميع الحقوق محفوظة.',
+    'Back to top': 'العودة للأعلى',
+    'Creative Digital Specialist': 'متخصص رقمي إبداعي',
+    'Graphic Design': 'التصميم الجرافيكي',
+    'Front-End Development': 'تطوير واجهات أمامية',
+    'Frontend Development': 'تطوير واجهات أمامية',
+    'Brand Identity': 'الهوية البصرية',
+    'Meta Ads': 'إعلانات ميتا',
+    'Video Editing': 'تحرير الفيديو',
+    'Based in Egypt': 'مقيم في مصر',
+    'working worldwide': 'وأعمل مع عملاء حول العالم',
+    Services: 'الخدمات',
   },
 }
 
