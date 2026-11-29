@@ -18,7 +18,7 @@ const translations = {
     'GETS SEEN.': 'تبان للكل.',
     'About me': 'نبذة عني',
     "I'm Mohamed Abdellah, a frontend developer, social media designer and media buyer. I build fast, clean websites, design eye-catching content, and run Meta ads that reach the right audience.":
-      'أنا محمد عبد الله، مطور واجهات أمامية ومصمم سوشيال ميديا ومتخصص في شراء الإعلانات. أبني مواقع سريعة ومنظمة، وأصمم محتوى جذابًا، وأدير إعلانات ميتا لتصل إلى الجمهور المناسب.',
+      'أنا محمد عبد اللاه، مطور واجهات أمامية ومصمم سوشيال ميديا ومتخصص في شراء الإعلانات. أبني مواقع سريعة ومنظمة، وأصمم محتوى جذابًا، وأدير إعلانات ميتا لتصل إلى الجمهور المناسب.',
     'View My Work': 'شاهد أعمالي',
     'Contact Me': 'تواصل معي',
     Scroll: 'تصفّح',
