@@ -18,7 +18,7 @@ const translations = {
     'GETS SEEN.': 'تبان للكل.',
     'About me': 'نبذة عني',
     "I'm Mohamed Abdellah, a frontend developer and graphic designer. I build fast, clean websites and design eye-catching content that makes your brand stand out.":
-      'أنا محمد عبد الله، مطور واجهات أمامية ومصمم جرافيك. أبني مواقع سريعة ومنظمة، وأصمم محتوى جذابًا يجعل علامتك تبرز.',
+      'أنا محمد عبد اللاه، مطور واجهات أمامية ومصمم جرافيك. أبني مواقع سريعة ومنظمة، وأصمم محتوى جذابًا يجعل علامتك تبرز.',
     'View My Work': 'شاهد أعمالي',
     'Contact Me': 'تواصل معي',
     Scroll: 'تصفّح',

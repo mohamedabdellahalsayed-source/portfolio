@@ -6,7 +6,7 @@ function About() {
   const { t } = useLanguage()
 
   const stats = [
-    { label: t('Years Learning'), value: '2+' },
+    { label: t('Years Learning'), value: '1+' },
     { label: t('Projects Shipped'), value: '6' },
     { label: t('Designs Created'), value: '9' },
     { label: t('Certificates'), value: '2' },
