@@ -60,13 +60,16 @@ const projects = [
   },
 ]
 
-// لو صورة المشروع مش موجودة يظهر غلاف بنفسجي بدل صورة مكسورة
+// عدد المشاريع الظاهرة في البداية. زرار "عرض المزيد" بيظهر بس لو المشاريع أكتر منه
+const INITIAL_COUNT = 6
+
+// لو صورة المشروع مش موجودة يظهر غلاف تيل بدل صورة مكسورة
 function ProjectImage({ project }) {
   const [failed, setFailed] = useState(false)
 
   if (failed) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent/30 to-surface-2 px-6 text-center font-display text-xl font-bold text-white/80">
+      <div className="flex h-full w-full items-center justify-center bg-teal px-4 text-center font-display text-base font-bold text-cream">
         {project.title}
       </div>
     )
@@ -85,58 +88,60 @@ function ProjectImage({ project }) {
 
 function Projects() {
   const { t } = useLanguage()
+  const [showAll, setShowAll] = useState(false)
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT)
 
   return (
-    <section id="projects" className="reveal py-20 sm:py-28">
-      <div className="shell">
+    // قسم فاتح: خلفية كريمي ونص تيل
+    <section id="projects" className="bg-cream py-14 text-teal sm:py-20">
+      <div className="shell reveal">
         {/* العنوان */}
-        <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
             {t('My Projects')}
           </h2>
-          <p className="mt-4 text-muted">
+          <p className="mt-2 text-teal/70">
             {t("A selection of things I've built while learning frontend development")}
           </p>
-          <span className="mx-auto mt-5 block h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
+          <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-teal" aria-hidden="true" />
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {projects.map((project) => (
+        {/* 3 كروت في الصف على الشاشات الكبيرة، وكل كارت أصغر من قبل */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleProjects.map((project) => (
             <article
               key={project.title}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_2.5rem_-0.75rem_var(--color-accent-glow)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-teal/15 bg-teal/5 transition duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_0.75rem_2rem_-1rem_rgb(5_0_72/45%)]"
             >
-              <div className="relative aspect-video overflow-hidden bg-surface-2">
+              <div className="relative aspect-[16/10] overflow-hidden bg-teal/10">
                 <ProjectImage project={project} />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100"
-                />
               </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="mb-2 font-display text-lg font-bold tracking-tight text-white">
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="mb-1.5 font-display text-base font-bold tracking-tight">
                   {project.title}
                 </h3>
-                <p className="mb-5 text-[13px] leading-6 text-muted">{t(project.description)}</p>
+                <p className="mb-3 line-clamp-3 text-[12.5px] leading-5 text-teal/75">
+                  {t(project.description)}
+                </p>
 
-                <ul className="mb-auto flex flex-wrap gap-2">
+                <ul className="mb-auto flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-full border border-border bg-white/5 px-3 py-1 text-xs text-muted"
+                      className="rounded-full border border-teal/25 px-2.5 py-0.5 text-[11px] text-teal/80"
                     >
                       {tech}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-5 flex gap-3">
+                <div className="mt-4 flex gap-2.5">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-[13px] font-semibold text-white transition duration-200 hover:border-accent-soft hover:bg-white/5"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-teal/40 px-3 py-2 text-xs font-semibold transition duration-200 hover:border-teal hover:bg-teal/10"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -145,7 +150,7 @@ function Projects() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="h-4 w-4"
+                      className="h-3.5 w-3.5"
                       aria-hidden="true"
                     >
                       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -157,7 +162,7 @@ function Projects() {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_0.5rem_1.5rem_rgb(130_117_232/25%)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#6B5FD6] hover:shadow-[0_0.6rem_2rem_rgb(155_138_255/45%)]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-teal px-3 py-2 text-xs font-semibold text-cream transition duration-200 hover:-translate-y-0.5 hover:bg-teal/90"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -166,7 +171,7 @@ function Projects() {
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="h-4 w-4 rtl:-scale-x-100"
+                        className="h-3.5 w-3.5 rtl:-scale-x-100"
                         aria-hidden="true"
                       >
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -181,6 +186,31 @@ function Projects() {
             </article>
           ))}
         </div>
+
+        {projects.length > INITIAL_COUNT && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="inline-flex items-center gap-2 rounded-xl border border-teal/40 px-6 py-2.5 text-sm font-semibold transition duration-200 hover:border-teal hover:bg-teal/10"
+            >
+              {showAll ? t('Show Less') : t('Show More')}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`h-4 w-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

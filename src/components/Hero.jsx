@@ -34,8 +34,6 @@ function Hero() {
       id="home"
       className="relative isolate mt-[var(--nav-h)] flex min-h-[calc(100dvh-var(--nav-h))] items-center overflow-hidden bg-teal text-cream"
     >
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-
       <div className="shell py-16 sm:py-24">
         {/* كل المحتوى في عمود واحد على الشمال (يمين في العربي) */}
         <div className="max-w-2xl">
@@ -51,7 +49,7 @@ function Hero() {
             className="hero-enter mt-6 font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl rtl:tracking-normal"
             style={{ '--d': '0.15s' }}
           >
-            {t('I BUILD, DESIGN & ADVERTISE')}
+            {t('I BUILD & DESIGN')}
           </h1>
 
           <h2
@@ -72,7 +70,7 @@ function Hero() {
             <h3 className="mb-1 text-sm font-bold text-cream">{t('About me')}</h3>
             <p className="text-base leading-7 text-cream/75">
               {t(
-                "I'm Mohamed Abdellah, a frontend developer, social media designer and media buyer. I build fast, clean websites, design eye-catching content, and run Meta ads that reach the right audience."
+                "I'm Mohamed Abdellah, a frontend developer and graphic designer. I build fast, clean websites and design eye-catching content that makes your brand stand out."
               )}
             </p>
           </div>

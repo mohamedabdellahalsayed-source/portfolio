@@ -14,9 +14,16 @@ const whatsappIcon = (
   </svg>
 )
 
-// أيقونة اللينكدإن من ملفك الموجود في public
+// أيقونة اللينكدإن من ملفك في public، وبتتلوّن بلون النص الحالي (mask)
 const linkedinIcon = (
-  <img src={`${base}linkedin-icon.svg`} alt="" className="h-5 w-5" />
+  <span
+    className="h-5 w-5 bg-current"
+    style={{
+      WebkitMask: `url(${base}linkedin-icon.svg) center / contain no-repeat`,
+      mask: `url(${base}linkedin-icon.svg) center / contain no-repeat`,
+    }}
+    aria-hidden="true"
+  />
 )
 
 function Contact() {
@@ -50,17 +57,18 @@ function Contact() {
   ]
 
   return (
-    <section id="contact" className="reveal py-20 text-center sm:py-28">
-      <div className="shell">
+    // قسم غامق: خلفية تيل ونص كريمي
+    <section id="contact" className="bg-teal py-14 text-center text-cream sm:py-20">
+      <div className="shell reveal">
         {/* العنوان */}
-        <div className="mx-auto mb-12 max-w-2xl sm:mb-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div className="mx-auto mb-8 max-w-2xl sm:mb-10">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
             {t('Get In Touch')}
           </h2>
-          <p className="mt-4 text-muted">
+          <p className="mt-2 text-cream/70">
             {t("Have an opportunity or a question? Feel free to reach out — I'd love to hear from you.")}
           </p>
-          <span className="mx-auto mt-5 block h-1 w-12 rounded-full bg-accent" aria-hidden="true" />
+          <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-cream" aria-hidden="true" />
         </div>
 
         <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3">
@@ -69,15 +77,15 @@ function Contact() {
               key={c.key}
               href={c.href}
               {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_2.5rem_-0.75rem_var(--color-accent-glow)]"
+              className="group flex flex-col items-center gap-4 rounded-2xl border border-cream/15 bg-cream/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-cream/50 hover:bg-cream/10"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent-soft transition duration-300 group-hover:bg-accent group-hover:text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cream/10 transition duration-300 group-hover:bg-cream group-hover:text-teal">
                 {c.icon}
               </span>
               <span className="min-w-0">
-                <span className="block font-display text-base font-bold text-white">{c.label}</span>
+                <span className="block font-display text-base font-bold">{c.label}</span>
                 {/* dir=ltr عشان الإيميل والرقم يتعرضوا صح في العربي */}
-                <span dir="ltr" className="mt-1 block break-all text-[13px] text-muted">
+                <span dir="ltr" className="mt-1 block break-all text-[13px] text-cream/70">
                   {c.value}
                 </span>
               </span>

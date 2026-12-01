@@ -21,8 +21,8 @@ function WhatsAppButton() {
       aria-label="Chat on WhatsApp"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      // bottom-20 يخليه فوق زرار الرجوع للأعلى (bottom-5)، و end-5 بيتبدّل تلقائياً في العربي
-      className={`fixed bottom-20 end-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-success text-bg shadow-[0_0_1.5rem_rgb(37_197_138/40%)] transition duration-300 hover:scale-110 hover:shadow-[0_0_2rem_rgb(37_197_138/60%)] ${
+      // أخضر واتساب الحقيقي. bottom-20 يخليه فوق زرار الرجوع للأعلى، و end-5 بيتبدّل في العربي
+      className={`fixed bottom-20 end-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition duration-300 hover:scale-110 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

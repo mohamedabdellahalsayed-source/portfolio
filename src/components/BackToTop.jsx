@@ -18,7 +18,8 @@ function BackToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={t('Back to top')}
-      className={`fixed bottom-5 end-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-white shadow-lg transition duration-300 hover:border-accent-soft hover:bg-accent ${
+      // تيل بإطار كريمي: بيبان على الأقسام الغامقة (بالإطار) والفاتحة (بالخلفية)
+      className={`fixed bottom-5 end-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-cream bg-teal text-cream shadow-lg transition duration-300 hover:bg-cream hover:text-teal ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

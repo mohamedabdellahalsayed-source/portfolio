@@ -116,7 +116,7 @@ function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-8 text-sm font-medium lg:flex">
+        <ul className="hidden items-center gap-5 text-sm font-medium lg:flex">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.slice(1)
             return (
