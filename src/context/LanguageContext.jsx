@@ -33,7 +33,8 @@ const translations = {
     'Designs Created': 'تصميمات منفذة',
     'Student at the Faculty of Science, Al-Azhar University, with a strong passion for frontend development and visual design. I enjoy turning ideas into real, working projects and I\'m always looking for opportunities to learn and grow.':
       'طالب بكلية العلوم في جامعة الأزهر، شغوف بتطوير الواجهات الأمامية والتصميم البصري. أستمتع بتحويل الأفكار إلى مشاريع حقيقية، وأسعى دائمًا للتعلم والتطور.',
-    'Frontend Developer & Designer': 'مطور واجهات أمامية ومصمم',
+    'Frontend Developer & Graphic Designer. I design eye-catching visuals and turn them into clean, interactive websites with React and Tailwind CSS.':
+      'مطور واجهات أمامية ومصمم جرافيك. أصمم محتوى جذابًا وأحوله إلى مواقع تفاعلية نظيفة باستخدام React وTailwind CSS.',
     "I've built a solid foundation in HTML, CSS, and JavaScript, and I'm now focused on React and Tailwind CSS to create clean, modern, and interactive web experiences — from small UI components to complete applications. Alongside coding, I design social media content and brand visuals.":
       'أسست قاعدة قوية في HTML وCSS وJavaScript، وأركز حاليًا على React وTailwind CSS لإنشاء تجارب ويب عصرية وتفاعلية، من مكونات الواجهة إلى التطبيقات الكاملة. وإلى جانب البرمجة، أصمم محتوى السوشيال ميديا والهويات البصرية.',
     'My Skills': 'مهاراتي',
@@ -75,7 +76,8 @@ const translations = {
     'Pizza Instagram Post': 'منشور بيتزا لإنستجرام',
     'Hot Burger Post': 'منشور برجر حار',
     'Creative Design': 'تصميم إبداعي',
-    'Get In Touch': 'تواصل معي',
+    'Get In': 'تواصل',
+    'Touch': 'معي',
     "Have an opportunity or a question? Feel free to reach out — I'd love to hear from you.":
       'لديك فرصة أو سؤال؟ يسعدني تواصلك معي.',
     Email: 'البريد الإلكتروني',

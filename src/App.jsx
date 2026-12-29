@@ -1,18 +1,20 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import Intro from './components/Intro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
-import Designs from './components/Designs'
 import Certificates from './components/Certificates'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import WhatsAppButton from './components/WhatsAppButton'
-import { LanguageProvider } from './context/LanguageContext.jsx'
 
 function App() {
+  const [showIntro, setShowIntro] = useState(true)
+  const closeIntro = useCallback(() => setShowIntro(false), [])
+
   useEffect(() => {
     const sections = document.querySelectorAll('.reveal')
 
@@ -33,21 +35,19 @@ function App() {
   }, [])
 
   return (
-    <LanguageProvider>
-      <>
-        <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Designs />
-        <Certificates />
-        <Contact />
-        <Footer />
-        <BackToTop />
-        <WhatsAppButton />
-      </>
-    </LanguageProvider>
+    <>
+      {showIntro && <Intro onDone={closeIntro} />}
+      <Navbar />
+      <Hero ready={!showIntro} />
+      <About />
+      <Skills />
+      <Projects />
+      <Certificates />
+      <Contact />
+      <Footer />
+      <BackToTop />
+      <WhatsAppButton />
+    </>
   )
 }
 

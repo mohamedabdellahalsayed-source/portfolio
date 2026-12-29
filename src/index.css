@@ -1,151 +1,19 @@
 ﻿@import "tailwindcss";
 
-@theme {
-  /* ===== لونين الموقع الأساسيين (كل الأقسام ما عدا الفوتر) ===== */
-  --color-teal: #050048;
-  --color-cream: #F0EDCC;
-
-  /* ===== ألوان قديمة: مستخدمة في الفوتر بس (سيبناه زي ما هو) ===== */
-  --color-bg: #0D0D12;
-  --color-surface: #15151D;
-  --color-surface-2: #1c1c27;
-  --color-muted: #A1A1B0;
-  --color-success: #25C58A;
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-accent: #8275E8;
-  --color-accent-soft: #9B8AFF;
-  --color-accent-glow: rgba(155, 138, 255, 0.35);
-
-  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Cairo", ui-sans-serif, system-ui, sans-serif;
-}
-
-:root {
-  --nav-h: 4.8rem;
-}
-
-@media (max-width: 39.999rem) {
-  :root {
-    --nav-h: 4rem;
-  }
-}
-
-@media (min-width: 40rem) {
-  #root > nav {
-    height: var(--nav-h);
-  }
-}
-
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
-}
-
-html[dir="rtl"] .text-left,
-html[dir="rtl"] .lg\:text-left {
-  text-align: right;
+    scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-teal);
-  color: var(--color-cream);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+    background-color: #1a0f35;
 }
-
-html[dir="rtl"] body {
-  font-family: "Cairo", var(--font-sans);
-}
-
-::selection {
-  background: var(--color-cream);
-  color: var(--color-teal);
-}
-
-/* Container */
-.shell {
-  width: min(100% - 2rem, 84rem);
-  margin-inline: auto;
-}
-
-@media (min-width: 40rem) {
-  .shell {
-    width: min(100% - 4rem, 84rem);
-  }
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-teal);
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(240 237 204 / 30%);
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-cream);
-}
-
-/* currentColor: يبقى كريمي على الأقسام الغامقة وتيل على الفاتحة */
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-/* حركة الظهور. transform: none عشان العناصر fixed (زي lightbox) متتحبسش جوه السكشن */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(30px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
 .reveal.revealed {
   opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* شبكة خفيفة في الخلفية (كريمي شفاف) */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(240 237 204 / 6%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(240 237 204 / 6%) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* ظهور عناصر الـ Hero ورا بعض (--d بيتحدد في الـ JSX) */
-.hero-enter {
-  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0s);
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-enter {
-    animation: none;
-  }
+  transform: translateY(0);
 }
