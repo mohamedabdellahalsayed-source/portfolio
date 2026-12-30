@@ -4,23 +4,14 @@ import { useLanguage } from '../context/useLanguage'
 const base = import.meta.env.BASE_URL
 
 // الأسماء اتظبطت حسب محتوى كل صورة (راجعها وعدّل أي اسم مش مناسب)
-const designs = [
-  { title: 'Pizza 20% Off Post', image: `${base}designs/design-1.png` },
-  { title: 'Red Bull Energy Drink Ad', image: `${base}designs/design-2.jpeg` },
-  { title: 'Burger Instagram Post', image: `${base}designs/design-3.png` },
-  { title: 'KitKat Ad', image: `${base}designs/design-4.png` },
-  { title: 'Maraya Yogurt Ad', image: `${base}designs/design-5.png` },
-  { title: 'Restaurant Burger Ad', image: `${base}designs/design-6.png` },
-  { title: 'Pizza Instagram Post', image: `${base}designs/design-7.png` },
-  { title: 'Hot Burger Post', image: `${base}designs/design-8.png` },
-  { title: 'Creative Design', image: `${base}designs/design-9.png` },
-]
+import { useItems } from '../useItems'
 
 // عدد التصميمات الظاهرة في البداية. زرار "عرض المزيد" بيظهر بس لو التصميمات أكتر منه
 const INITIAL_COUNT = 6
 
 function Designs() {
   const { t } = useLanguage()
+  const designs = useItems('designs')
   const [showAll, setShowAll] = useState(false)
   const [index, setIndex] = useState(null) // رقم التصميم المفتوح في العرض المكبّر
 
@@ -200,4 +191,6 @@ function Designs() {
 }
 
 export default Designs
+
+
 

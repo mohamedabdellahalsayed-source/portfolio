@@ -1,22 +1,10 @@
 import { useLanguage } from '../context/useLanguage'
 
-const certificates = [
-  {
-    title: 'JavaScript Course',
-    issuer: 'Nouvil Platform',
-    date: 'July 2026',
-    image: `${import.meta.env.BASE_URL}javascript-course.jpg`,
-  },
-  {
-    title: 'HTML and CSS Course',
-    issuer: 'Nouvil Platform',
-    date: 'July 2026',
-    image: `${import.meta.env.BASE_URL}html-css-course.jpg`,
-  },
-]
+import { useItems } from '../useItems'
 
 function Certificates() {
   const { t } = useLanguage()
+  const certificates = useItems('certificates')
 
   return (
     // قسم فاتح: خلفية كريمي ونص تيل
@@ -92,4 +80,6 @@ function Certificates() {
 }
 
 export default Certificates
+
+
 

@@ -44,7 +44,7 @@ function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 px-6 pt-3">
-      <div className="max-w-4xl mx-auto bg-[#1a1b2e]/80 backdrop-blur-md border border-white/10 rounded-full px-4 sm:px-6 py-2 flex justify-between items-center">
+      <div className="max-w-4xl mx-auto bg-transparent/80 backdrop-blur-md border border-white/10 rounded-full px-4 sm:px-6 py-2 flex justify-between items-center">
 
         {/* Logo */}
         <a href="#" className="text-base font-bold text-white cursor-pointer whitespace-nowrap">
@@ -105,7 +105,7 @@ function Navbar() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden mt-2 max-w-4xl mx-auto bg-[#1a1b2e]/95 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-6 flex flex-col gap-4">
+        <div className="md:hidden mt-2 max-w-4xl mx-auto bg-transparent/95 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-6 flex flex-col gap-4">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.slice(1)
             return (
@@ -134,4 +134,6 @@ function Navbar() {
 }
 
 export default Navbar
+
+
 

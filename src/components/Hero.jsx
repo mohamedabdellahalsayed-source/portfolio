@@ -5,7 +5,7 @@ import TopoBackground from './TopoBackground'
 import { useLanguage } from '../context/useLanguage'
 
 function Hero({ ready }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [dark, setDark] = useState(true)
 
   function toggleTheme(e) {
@@ -41,11 +41,11 @@ function Hero({ ready }) {
       </button>
 
       <h1 className="relative w-full max-w-7xl grid items-end lg:grid-cols-[1fr_auto_1fr] gap-x-2">
-        <span className={`${nameStyle} ${textColor} lg:self-center lg:text-right transition-all duration-1000 delay-300 ease-out ${ready ? 'translate-x-0 opacity-100' : '-translate-x-[60vw] opacity-0'}`}>Mohamed</span>
+        <span className={`${nameStyle} ${textColor} lg:self-center lg:text-right transition-all duration-1000 delay-300 ease-out ${ready ? 'translate-x-0 opacity-100' : '-translate-x-[60vw] opacity-0'}`}>{language === 'ar' ? 'محمد' : 'Mohamed'}</span>
         <span className="order-first lg:order-none w-72 md:w-96 lg:w-[420px] mx-auto">
           <HeroPhoto ready={ready} />
         </span>
-        <span className={`${nameStyle} ${textColor} lg:self-center lg:text-left transition-all duration-1000 delay-300 ease-out ${ready ? 'translate-x-0 opacity-100' : 'translate-x-[60vw] opacity-0'}`}>Abdellah</span>
+        <span className={`${nameStyle} ${textColor} lg:self-center lg:text-left transition-all duration-1000 delay-300 ease-out ${ready ? 'translate-x-0 opacity-100' : 'translate-x-[60vw] opacity-0'}`}>{language === 'ar' ? 'عبداللاه' : 'Abdellah'}</span>
       </h1>
 
       <div className="relative w-full py-6">

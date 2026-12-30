@@ -34,14 +34,6 @@ function About() {
           {/* الكارت الأساسي */}
           <div className="rounded-2xl border border-teal/15 bg-teal/5 p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-4">
-              {/* دايرة تيل ورا اللوجو عشان يبان على الخلفية الفاتحة */}
-              <span className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-teal">
-                <img
-                  src={`${import.meta.env.BASE_URL}logo-monogram.png`}
-                  alt="MO7AMED monogram"
-                  className="h-full w-full rounded-full object-contain"
-                />
-              </span>
               <div>
                 <h3 className="font-display text-lg font-bold tracking-tight">Mohamed Abdellah</h3>
                 <p className="mt-1 text-xs uppercase tracking-[0.22em] text-teal/70 rtl:tracking-normal">
@@ -129,4 +121,6 @@ function About() {
 }
 
 export default About
+
+
 

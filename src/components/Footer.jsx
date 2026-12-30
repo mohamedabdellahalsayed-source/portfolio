@@ -4,7 +4,7 @@ function Footer() {
   const { t } = useLanguage()
 
   return (
-    <footer className="bg-[#1a0f35] border-t border-white/10 py-10 px-6">
+    <footer className="bg-transparent border-t border-white/10 py-10 px-6">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <h2 className="text-lg font-bold text-white">
           Mohamed <span className="text-[#7F77DD]">Abdellah</span>
@@ -27,3 +27,5 @@ function Footer() {
 }
 
 export default Footer
+
+

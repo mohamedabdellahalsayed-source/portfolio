@@ -4,7 +4,7 @@ function Contact() {
   const { t } = useLanguage()
 
   return (
-    <section id="contact" className="reveal py-24 px-6 max-w-2xl mx-auto text-center scroll-mt-20 bg-[#1a0f35]">
+    <section id="contact" className="reveal py-24 px-6 max-w-2xl mx-auto text-center scroll-mt-20 bg-transparent">
       <h2 className="text-3xl font-bold text-white mb-4">
         {t('Get In')} <span className="text-[#7F77DD]">{t('Touch')}</span>
       </h2>
@@ -13,7 +13,7 @@ function Contact() {
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <a href="mailto:mohamedabdellahalsayed@gmail.com"
-          className="bg-[#231645] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
+          className="bg-[#4a3278] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
           <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center text-2xl">✉️</div>
           <div>
             <h3 className="text-white font-medium mb-1">{t('Email')}</h3>
@@ -21,7 +21,7 @@ function Contact() {
           </div>
         </a>
         <a href="https://wa.me/201039092343" target="_blank" rel="noopener noreferrer"
-          className="bg-[#231645] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
+          className="bg-[#4a3278] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
           <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center text-2xl">💬</div>
           <div>
             <h3 className="text-white font-medium mb-1">WhatsApp</h3>
@@ -29,7 +29,7 @@ function Contact() {
           </div>
         </a>
         <a href="https://www.linkedin.com/in/mohamed-abdellah-416925432" target="_blank" rel="noopener noreferrer"
-          className="bg-[#231645] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
+          className="bg-[#4a3278] border border-white/10 rounded-xl p-6 flex flex-col items-center gap-3 hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
           <div className="w-12 h-12 rounded-full bg-[#7F77DD]/15 flex items-center justify-center">
             <img src={`${import.meta.env.BASE_URL}linkedin-icon.svg`} alt="LinkedIn" className="w-6 h-6" />
           </div>
@@ -44,3 +44,5 @@ function Contact() {
 }
 
 export default Contact
+
+

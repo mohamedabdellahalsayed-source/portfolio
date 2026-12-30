@@ -9,7 +9,6 @@ const SHAPES = [
   HALF_A.map(([x, y]) => [18 - x, y]).reverse(),
 ]
 
-// بيقص الحرف على مربع واحد من الشبكة
 function clip(points, axis, limit, keepGreater) {
   const out = []
   points.forEach((a, i) => {
@@ -56,7 +55,7 @@ export default function Intro({ onDone }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     box.appendChild(renderer.domElement)
 
-    renderer.useLegacyLights = false // علشان الإضاءة متطلعش فاتحة مع النسخ القديمة
+    renderer.useLegacyLights = false
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
 
@@ -69,7 +68,6 @@ export default function Intro({ onDone }) {
     light.shadow.bias = -0.001
     scene.add(light)
 
-    // الحيطة
     const boxGeo = new THREE.BoxGeometry(0.93, 0.93, 1)
     const wallMat = new THREE.MeshStandardMaterial({ color: '#2c2b36', roughness: 0.65 })
     const wall = new THREE.InstancedMesh(boxGeo, wallMat, 121 * 81)
@@ -87,7 +85,6 @@ export default function Intro({ onDone }) {
       }
     scene.add(wall)
 
-    // الحروف
     const frontMat = new THREE.MeshStandardMaterial({ color: '#d6d5df', roughness: 0.55 })
     const glowMat = new THREE.MeshBasicMaterial({ color: '#3d14c4' })
     const geometries = [boxGeo]
@@ -103,7 +100,6 @@ export default function Intro({ onDone }) {
       front.position.set(x, y, 0)
       glow.position.set(x - 0.35, y - 0.35, 0)
       scene.add(front, glow)
-      // الحروف بتتجمع من الشمال لليمين
       return { front, glow, x, jitter: Math.random() }
     })
 
@@ -111,7 +107,6 @@ export default function Intro({ onDone }) {
       const w = box.clientWidth, h = box.clientHeight
       renderer.setSize(w, h)
       camera.aspect = w / h
-      // يبعّد الكاميرا على الشاشات الضيقة
       camera.userData.dist = Math.max(36, 58 / camera.aspect)
       camera.updateProjectionMatrix()
     }
@@ -128,11 +123,10 @@ export default function Intro({ onDone }) {
     const start = performance.now()
     renderer.setAnimationLoop(() => {
       const time = (performance.now() - start) / 1000
-      // موجة بتمشي من الشمال لليمين وتبني الحروف
       const sweep = -18 + time * 14
       pieces.forEach(({ front, glow, x, jitter }) => {
         const d = sweep - x - jitter * 2
-        const settle = Math.max(0, Math.min(1, d / 7)) // 0 مكعب طالع، 1 مستقر
+        const settle = Math.max(0, Math.min(1, d / 7))
         front.visible = d > 0
         glow.visible = settle > 0.6
         front.scale.z = Math.min(1, d / 1.5) * 2.4 + jitter * (1 - settle) * 1.8
@@ -140,7 +134,6 @@ export default function Intro({ onDone }) {
         glow.scale.z = 0.6
       })
 
-      // الحيطة نفسها بتتموج مع الموجة
       if (time < 3.5) {
         cubes.forEach(({ x, y, z, speed }, i) => {
           const near = Math.max(0, 1 - Math.abs(x - sweep) / 4) * Math.max(0, 1 - Math.abs(y) / 14)
@@ -152,7 +145,6 @@ export default function Intro({ onDone }) {
         wall.instanceMatrix.needsUpdate = true
       }
 
-      // الخروج: المكعبات بتندفع ناحية الشاشة مع وميض أبيض
       const out = Math.max(0, Math.min(1, (time - 4.2) / 1.3))
       if (out > 0) {
         cubes.forEach(({ x, y, z, speed }, i) => {
@@ -164,7 +156,7 @@ export default function Intro({ onDone }) {
           wall.setMatrixAt(i, dummy.matrix)
         })
         wall.instanceMatrix.needsUpdate = true
-        wallMat.emissive.setScalar(out * out * 0.8) // المكعبات بتنور
+        wallMat.emissive.setScalar(out * out * 0.8)
         pieces.forEach(({ front, glow }) => {
           front.scale.z = 2.5 + out * out * 8
           glow.visible = false
@@ -208,4 +200,3 @@ export default function Intro({ onDone }) {
     </div>
   )
 }
-
