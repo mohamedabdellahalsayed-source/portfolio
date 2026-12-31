@@ -6,20 +6,31 @@ const sections = {
   projects: {
     label: "My Projects",
     fields: [
-      ["title", "Project name"],
-      ["description", "Description"],
+      ["title", "Project name (English)"],
+      ["title_ar", "اسم المشروع"],
+      ["description", "Description (English)"],
+      ["description_ar", "وصف المشروع"],
       ["tech", "Technologies (React, Tailwind)"],
       ["live_url", "Live URL"],
       ["github_url", "GitHub URL"],
     ],
   },
-  designs: { label: "My Designs", fields: [["title", "Design name"]] },
+  designs: {
+    label: "My Designs",
+    fields: [
+      ["title", "Design name (English)"],
+      ["title_ar", "اسم التصميم"],
+    ],
+  },
   certificates: {
     label: "My Certificates",
     fields: [
-      ["title", "Course name"],
-      ["issuer", "Issuer (platform)"],
+      ["title", "Course name (English)"],
+      ["title_ar", "اسم الكورس"],
+      ["issuer", "Issuer (English)"],
+      ["issuer_ar", "الجهة المانحة"],
       ["date_label", "Date (July 2026)"],
+      ["date_label_ar", "التاريخ (يوليو 2026)"],
     ],
   },
 };
@@ -35,7 +46,7 @@ function Admin() {
   const [items, setItems] = useState([]);
   const [active, setActive] = useState("projects");
   const [search, setSearch] = useState("");
-  const [form, setForm] = useState(null); // { section, item }
+  const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -105,7 +116,9 @@ function Admin() {
 
   const count = (key) => items.filter((i) => i.section === key).length;
   const visible = items.filter(
-    (i) => i.section === active && i.title.toLowerCase().includes(search.toLowerCase())
+    (i) =>
+      i.section === active &&
+      `${i.title} ${i.title_ar || ""}`.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -154,6 +167,7 @@ function Admin() {
                 className="aspect-video w-full bg-black/30 object-contain" />
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="font-bold">{item.title}</h3>
+                <p dir="rtl" className="text-right text-sm text-violet-200">{item.title_ar}</p>
                 <p className="mt-1 line-clamp-2 text-sm text-white/60">
                   {item.description || item.issuer}
                 </p>
@@ -191,16 +205,23 @@ function Admin() {
             )}
 
             <form key={form.section} onSubmit={save} className="flex flex-col gap-3">
-              {sections[form.section].fields.map(([name, placeholder]) =>
-                name === "description" ? (
-                  <textarea key={name} name={name} rows="3" placeholder={placeholder}
-                    className={inputClass} defaultValue={form.item?.[name] || ""} required />
+              {sections[form.section].fields.map(([name, placeholder]) => {
+                const props = {
+                  name,
+                  placeholder,
+                  dir: name.endsWith("_ar") ? "rtl" : "ltr",
+                  className: inputClass,
+                  defaultValue: form.item?.[name] || "",
+                };
+
+                return name.startsWith("description") ? (
+                  <textarea key={name} {...props} rows="3" required={name === "description"} />
                 ) : (
-                  <input key={name} name={name} placeholder={placeholder}
-                    type={name.endsWith("_url") ? "url" : "text"} className={inputClass}
-                    defaultValue={form.item?.[name] || ""} required={name === "title"} />
-                )
-              )}
+                  <input key={name} {...props}
+                    type={name.endsWith("_url") ? "url" : "text"}
+                    required={name === "title"} />
+                );
+              })}
               <label className="text-sm text-white/60">
                 {form.item ? "New image (optional)" : "Image"}
                 <input name="image" type="file" accept="image/*"
