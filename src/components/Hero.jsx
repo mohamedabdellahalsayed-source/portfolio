@@ -6,7 +6,7 @@ import TopoBackground from './TopoBackground'
 import { useLanguage } from '../context/useLanguage'
 
 function Hero({ ready }) {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const sec = useSection('hero')
   const [dark, setDark] = useState(true)
 

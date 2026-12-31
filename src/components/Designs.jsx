@@ -1,20 +1,14 @@
+import { useEffect, useState } from 'react'
 import MoreLink from './MoreLink'
 import { useSection } from '../site'
-import { useEffect, useState } from 'react'
-import { useLanguage } from '../context/useLanguage'
-
-const base = import.meta.env.BASE_URL
-
-// الأسماء اتظبطت حسب محتوى كل صورة (راجعها وعدّل أي اسم مش مناسب)
 import { useItems } from '../useItems'
-
-// عدد التصميمات الظاهرة في البداية. زرار "عرض المزيد" بيظهر بس لو التصميمات أكتر منه
+import { useLanguage } from '../context/useLanguage'
 
 function Designs({ page }) {
   const { t } = useLanguage()
   const sec = useSection('designs')
   const designs = useItems('designs')
-  const [index, setIndex] = useState(null) // رقم التصميم المفتوح في العرض المكبّر
+  const [index, setIndex] = useState(null)
 
   const visible = page ? designs : designs.slice(0, 6)
   const selected = index === null ? null : visible[index]
@@ -23,7 +17,7 @@ function Designs({ page }) {
   const prev = () => setIndex((i) => (i - 1 + visible.length) % visible.length)
   const next = () => setIndex((i) => (i + 1) % visible.length)
 
-  // لوحة المفاتيح (Esc / الأسهم) + قفل سكرول الصفحة وقت العرض المكبّر
+  // لوحة المفاتيح + قفل سكرول الصفحة وقت العرض المكبّر
   useEffect(() => {
     if (index === null) return
 
@@ -44,21 +38,16 @@ function Designs({ page }) {
   }, [index, visible.length])
 
   return (
-    // قسم غامق: خلفية تيل ونص كريمي
     <section id="designs" className="bg-teal py-14 text-cream sm:py-20">
       <div className="shell reveal">
-        {/* العنوان */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
             {sec.title}
           </h2>
-          <p className="mt-2 text-cream/70">
-            {sec.subtitle}
-          </p>
+          <p className="mt-2 text-cream/70">{sec.subtitle}</p>
           <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-cream" aria-hidden="true" />
         </div>
 
-        {/* كروت أصغر: عرض محدود ومسافات أقل */}
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-3">
           {visible.map((design, i) => (
             <button
@@ -79,15 +68,8 @@ function Designs({ page }) {
                   className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-teal/80 via-teal/10 to-transparent p-3 opacity-0 transition duration-300 group-hover:opacity-100"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-teal">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-4 w-4"
-                    >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                      strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
                       <circle cx="11" cy="11" r="7" />
                       <line x1="21" y1="21" x2="16.65" y2="16.65" />
                       <line x1="11" y1="8" x2="11" y2="14" />
@@ -103,10 +85,8 @@ function Designs({ page }) {
           ))}
         </div>
 
-        {/* الزرار بيظهر بس لو التصميمات أكتر من 6 */}
         {!page && designs.length > 6 && <MoreLink section="designs" />}
 
-        {/* العرض المكبّر */}
         {selected && (
           <div
             className="fixed inset-0 z-[60] flex items-center justify-center bg-teal/95 p-4 text-cream backdrop-blur-sm sm:p-10"
@@ -115,36 +95,20 @@ function Designs({ page }) {
             aria-label={t(selected.title)}
             onClick={close}
           >
-            <button
-              type="button"
-              onClick={close}
-              aria-label={t('Close')}
-              className="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-lg transition hover:bg-cream hover:text-teal"
-            >
+            <button type="button" onClick={close} aria-label={t('Close')}
+              className="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-lg transition hover:bg-cream hover:text-teal">
               ✕
             </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                prev()
-              }}
+            <button type="button" onClick={(e) => { e.stopPropagation(); prev() }}
               aria-label="Previous design"
-              className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-2xl transition hover:bg-cream hover:text-teal sm:left-6"
-            >
+              className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-2xl transition hover:bg-cream hover:text-teal sm:left-6">
               ‹
             </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                next()
-              }}
+            <button type="button" onClick={(e) => { e.stopPropagation(); next() }}
               aria-label="Next design"
-              className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-2xl transition hover:bg-cream hover:text-teal sm:right-6"
-            >
+              className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-2xl transition hover:bg-cream hover:text-teal sm:right-6">
               ›
             </button>
 
@@ -169,6 +133,3 @@ function Designs({ page }) {
 }
 
 export default Designs
-
-
-

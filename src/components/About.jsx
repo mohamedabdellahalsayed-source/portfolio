@@ -2,7 +2,6 @@ import { useSection } from '../site'
 import { useItems } from '../useItems'
 import { useLanguage } from '../context/useLanguage'
 
-
 function About() {
   const { t } = useLanguage()
   const sec = useSection('about')
@@ -20,10 +19,8 @@ function About() {
   ]
 
   return (
-    // قسم فاتح: خلفية كريمي ونص تيل
     <section id="about" className="bg-cream pb-14 pt-8 text-teal sm:pb-20 sm:pt-12">
       <div className="shell reveal">
-        {/* العنوان */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-teal/70 rtl:tracking-normal">
             {t('Who I am')}
@@ -38,7 +35,6 @@ function About() {
         </div>
 
         <div className="grid items-start gap-6 md:grid-cols-2 md:gap-8">
-          {/* الكارت الأساسي */}
           <div className="rounded-2xl border border-teal/15 bg-teal/5 p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-4">
               <div>
@@ -49,15 +45,9 @@ function About() {
               </div>
             </div>
 
-            <p className="text-sm leading-7 text-teal/80">
-              {sec.bio}
-            </p>
-
+            <p className="text-sm leading-7 text-teal/80">{sec.bio}</p>
             <hr className="my-6 border-teal/15" />
-
-            <p className="text-sm leading-7 text-teal/80">
-              {sec.bio2}
-            </p>
+            <p className="text-sm leading-7 text-teal/80">{sec.bio2}</p>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               {stats.map((s) => (
@@ -74,7 +64,6 @@ function About() {
             </div>
           </div>
 
-          {/* العمود التاني */}
           <div className="flex h-full flex-col gap-6">
             <div className="rounded-2xl border border-teal/15 bg-teal/5 p-6 sm:p-8">
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-teal/70 rtl:tracking-normal">
@@ -98,7 +87,6 @@ function About() {
               </ul>
             </div>
 
-            {/* كارت معكوس: تيل بنص كريمي */}
             <div className="rounded-2xl border border-white p-6 text-white sm:p-8">
               <p className="flex items-start gap-3 text-xl leading-9 text-white">
                 <span
@@ -124,6 +112,3 @@ function About() {
 }
 
 export default About
-
-
-
