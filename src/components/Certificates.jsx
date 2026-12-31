@@ -1,10 +1,14 @@
+import MoreLink from './MoreLink'
+import { useSection } from '../site'
 import { useLanguage } from '../context/useLanguage'
 
 import { useItems } from '../useItems'
 
-function Certificates() {
+function Certificates({ page }) {
   const { t } = useLanguage()
+  const sec = useSection('certificates')
   const certificates = useItems('certificates')
+  const shown = page ? certificates : certificates.slice(0, 4)
 
   return (
     // قسم فاتح: خلفية كريمي ونص تيل
@@ -13,16 +17,16 @@ function Certificates() {
         {/* العنوان */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
-            {t('My Certificates')}
+            {sec.title}
           </h2>
           <p className="mt-2 text-teal/70">
-            {t("Courses I've completed to strengthen my frontend fundamentals")}
+            {sec.subtitle}
           </p>
           <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-teal" aria-hidden="true" />
         </div>
 
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
-          {certificates.map((cert) => (
+          {shown.map((cert) => (
             <article
               key={cert.title}
               className="group flex flex-col overflow-hidden rounded-2xl border border-teal/15 bg-teal/5 transition duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_0.75rem_2rem_-1rem_rgb(5_0_72/45%)]"
@@ -75,6 +79,7 @@ function Certificates() {
           ))}
         </div>
       </div>
+      {!page && certificates.length > 4 && <MoreLink section="certificates" />}
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import MoreLink from './MoreLink'
+import { useSection } from '../site'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../context/useLanguage'
 
@@ -7,15 +9,14 @@ const base = import.meta.env.BASE_URL
 import { useItems } from '../useItems'
 
 // عدد التصميمات الظاهرة في البداية. زرار "عرض المزيد" بيظهر بس لو التصميمات أكتر منه
-const INITIAL_COUNT = 6
 
-function Designs() {
+function Designs({ page }) {
   const { t } = useLanguage()
+  const sec = useSection('designs')
   const designs = useItems('designs')
-  const [showAll, setShowAll] = useState(false)
   const [index, setIndex] = useState(null) // رقم التصميم المفتوح في العرض المكبّر
 
-  const visible = showAll ? designs : designs.slice(0, INITIAL_COUNT)
+  const visible = page ? designs : designs.slice(0, 6)
   const selected = index === null ? null : visible[index]
 
   const close = () => setIndex(null)
@@ -49,10 +50,10 @@ function Designs() {
         {/* العنوان */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
-            {t('My Designs')}
+            {sec.title}
           </h2>
           <p className="mt-2 text-cream/70">
-            {t('A selection of my graphic design and social media work')}
+            {sec.subtitle}
           </p>
           <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-cream" aria-hidden="true" />
         </div>
@@ -103,30 +104,7 @@ function Designs() {
         </div>
 
         {/* الزرار بيظهر بس لو التصميمات أكتر من 6 */}
-        {designs.length > INITIAL_COUNT && (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAll((v) => !v)}
-              aria-expanded={showAll}
-              className="inline-flex items-center gap-2 rounded-xl border border-cream/40 px-6 py-2.5 text-sm font-semibold transition duration-200 hover:border-cream hover:bg-cream/10"
-            >
-              {showAll ? t('Show Less') : t('Show More')}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`h-4 w-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-          </div>
-        )}
+        {!page && designs.length > 6 && <MoreLink section="designs" />}
 
         {/* العرض المكبّر */}
         {selected && (

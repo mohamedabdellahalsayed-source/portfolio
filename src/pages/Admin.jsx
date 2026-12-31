@@ -1,3 +1,4 @@
+import SkillGroups from "../components/SkillGroups";
 import { useEffect, useState } from "react";
 import Login from "../components/Login";
 import { supabase } from "../supabase";
@@ -19,7 +20,7 @@ const schemas = {
     ["years", "Years learning"],
     ["services", "Services", "list", ["name", "name_ar"]],
   ],
-  skills: [...pageFields, ["items", "Skills", "list", ["name", "icon"]]],
+  skills: [...pageFields, ["groups", "Skill groups", "groups"]],
   projects: pageFields,
   designs: pageFields,
   certificates: pageFields,
@@ -109,6 +110,11 @@ function Fields({ fields, values, onChange }) {
             }} />
         </div>
       );
+    }
+
+    if (type === "groups") {
+      return <SkillGroups key={key} value={values[key]} old={values.items}
+        onChange={(v) => onChange(key, v)} />;
     }
 
     if (type === "list") {

@@ -1,3 +1,4 @@
+import { useSection, asset } from '../site'
 import { useEffect, useRef } from 'react'
 
 export default function HeroPhoto({ ready }) {
@@ -43,15 +44,18 @@ export default function HeroPhoto({ ready }) {
   }, [ready])
 
   const base = import.meta.env.BASE_URL
+  const hero = useSection('hero')
+  const photo = asset(hero.image_url || 'me.png')
+  const effect = asset(hero.effect_url || 'me-effect.png')
 
   return (
     <div ref={box} data-mode="intro" className="hero-photo relative w-full max-w-md mx-auto">
-      <img src={`${base}me.png`} alt="Mohamed Abdellah" className="real block w-full" />
-      <img src={`${base}me-effect.png`} alt="" className="robot absolute inset-0 w-full h-full" />
+      <img src={`${photo}`} alt="Mohamed Abdellah" className="real block w-full" />
+      <img src={effect} alt="" className="robot absolute inset-0 w-full h-full" />
       {/* الحافة المتوهجة، مقصوصة على شكل الجسم */}
       <div
         className="ring absolute inset-0 pointer-events-none"
-        style={{ WebkitMaskImage: `url(${base}me.png)`, maskImage: `url(${base}me.png)`, maskSize: '100% 100%' }}
+        style={{ WebkitMaskImage: `url(${photo})`, maskImage: `url(${photo})`, maskSize: '100% 100%' }}
       />
       <style>{`
         .hero-photo { --x: -999px; --y: -999px; --r: 0px; }

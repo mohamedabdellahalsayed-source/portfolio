@@ -1,0 +1,174 @@
+[
+  {
+    "key": "hero",
+    "kind": "hero",
+    "position": 10,
+    "visible": true,
+    "nav_label": null,
+    "nav_label_ar": null,
+    "colors": {},
+    "data": {
+      "github": "https://github.com/mohamedabdellahalsayed-source",
+      "facebook": "https://www.facebook.com/share/19Mw9of6oh/",
+      "linkedin": "https://www.linkedin.com/in/mohamed-abdellah-416925432",
+      "subtitle": "Frontend Developer & Graphic Designer. I design eye-catching visuals and turn them into clean, interactive websites with React and Tailwind CSS.",
+      "image_url": "",
+      "last_name": "Abdellah",
+      "first_name": "Mohamed",
+      "subtitle_ar": "مطور واجهات أمامية ومصمم جرافيك. أصمم محتوى جذابًا وأحوله إلى مواقع تفاعلية نظيفة باستخدام React وTailwind CSS.",
+      "last_name_ar": "عبداللاه",
+      "first_name_ar": "محمد"
+    }
+  },
+  {
+    "key": "about",
+    "kind": "about",
+    "position": 20,
+    "visible": true,
+    "nav_label": "About",
+    "nav_label_ar": "نبذة",
+    "colors": {},
+    "data": {
+      "bio": "Student at the Faculty of Science, Al-Azhar University, with a strong passion for frontend development and visual design. I enjoy turning ideas into real, working projects and I'm always looking for opportunities to learn and grow.",
+      "bio2": "I've built a solid foundation in HTML, CSS, and JavaScript, and I'm now focused on React and Tailwind CSS to create clean, modern, and interactive web experiences — from small UI components to complete applications. Alongside coding, I design social media content and brand visuals.",
+      "role": "Creative Digital Specialist",
+      "title": "About Me",
+      "years": "1+",
+      "bio_ar": "طالب بكلية العلوم في جامعة الأزهر، شغوف بتطوير الواجهات الأمامية والتصميم البصري. أستمتع بتحويل الأفكار إلى مشاريع حقيقية، وأسعى دائمًا للتعلم والتطور.",
+      "bio2_ar": "أسست قاعدة قوية في HTML وCSS وJavaScript، وأركز حاليًا على React وTailwind CSS لإنشاء تجارب ويب عصرية وتفاعلية، من مكونات الواجهة إلى التطبيقات الكاملة. وإلى جانب البرمجة، أصمم محتوى السوشيال ميديا والهويات البصرية.",
+      "role_ar": "متخصص رقمي إبداعي",
+      "services": [
+        {
+          "name": "Graphic Design",
+          "name_ar": "التصميم الجرافيكي"
+        },
+        {
+          "name": "Front-End Development",
+          "name_ar": "تطوير واجهات أمامية"
+        }
+      ],
+      "title_ar": "نبذة عني"
+    }
+  },
+  {
+    "key": "skills",
+    "kind": "skills",
+    "position": 30,
+    "visible": true,
+    "nav_label": "Skills",
+    "nav_label_ar": "المهارات",
+    "colors": {},
+    "data": {
+      "items": [
+        {
+          "icon": "html5",
+          "name": "HTML"
+        },
+        {
+          "icon": "css",
+          "name": "CSS"
+        },
+        {
+          "icon": "javascript",
+          "name": "JavaScript"
+        },
+        {
+          "icon": "react",
+          "name": "React"
+        },
+        {
+          "icon": "tailwindcss",
+          "name": "Tailwind CSS"
+        },
+        {
+          "icon": "git",
+          "name": "Git & GitHub"
+        }
+      ],
+      "title": "My Skills",
+      "subtitle": "Technologies and tools I use to bring ideas to life",
+      "title_ar": "مهاراتي",
+      "subtitle_ar": "التقنيات والأدوات التي أستخدمها لتحويل الأفكار إلى واقع"
+    }
+  },
+  {
+    "key": "projects",
+    "kind": "projects",
+    "position": 40,
+    "visible": true,
+    "nav_label": "Projects",
+    "nav_label_ar": "المشاريع",
+    "colors": {},
+    "data": {
+      "title": "My Projects",
+      "subtitle": "A selection of things I've built while learning frontend development",
+      "title_ar": "مشاريعي",
+      "subtitle_ar": "مجموعة من المشاريع التي أنشأتها خلال تعلم تطوير الواجهات الأمامية"
+    }
+  },
+  {
+    "key": "designs",
+    "kind": "designs",
+    "position": 50,
+    "visible": true,
+    "nav_label": "Designs",
+    "nav_label_ar": "التصميمات",
+    "colors": {},
+    "data": {
+      "title": "My Designs",
+      "subtitle": "A selection of my graphic design and social media work",
+      "title_ar": "تصميماتي",
+      "subtitle_ar": "مجموعة من أعمالي في التصميم الجرافيكي والسوشيال ميديا"
+    }
+  },
+  {
+    "key": "certificates",
+    "kind": "certificates",
+    "position": 60,
+    "visible": true,
+    "nav_label": "Certificates",
+    "nav_label_ar": "الشهادات",
+    "colors": {},
+    "data": {
+      "title": "My Certificates",
+      "subtitle": "Courses I've completed to strengthen my frontend fundamentals",
+      "title_ar": "شهاداتي",
+      "subtitle_ar": "الدورات التي أكملتها لتعزيز أساسياتي في تطوير الواجهات"
+    }
+  },
+  {
+    "key": "contact",
+    "kind": "contact",
+    "position": 70,
+    "visible": true,
+    "nav_label": "Contact",
+    "nav_label_ar": "تواصل",
+    "colors": {},
+    "data": {
+      "email": "mohamedabdellahalsayed@gmail.com",
+      "phone": "01039092343",
+      "title": "Get In Touch",
+      "cv_url": "Mohamed_Abdellah_CV.pdf",
+      "subtitle": "Have an opportunity or a question? Feel free to reach out — I'd love to hear from you.",
+      "title_ar": "تواصل معي",
+      "subtitle_ar": "لديك فرصة أو سؤال؟ يسعدني تواصلك معي.",
+      "linkedin_url": "https://www.linkedin.com/in/mohamed-abdellah-416925432",
+      "whatsapp_url": "https://wa.me/201039092343",
+      "linkedin_name": "Mohamed Abdellah"
+    }
+  },
+  {
+    "key": "footer",
+    "kind": "footer",
+    "position": 1000,
+    "visible": true,
+    "nav_label": null,
+    "nav_label_ar": null,
+    "colors": {},
+    "data": {
+      "name": "Mohamed Abdellah",
+      "rights": "All rights reserved.",
+      "rights_ar": "جميع الحقوق محفوظة."
+    }
+  }
+]

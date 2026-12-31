@@ -1,7 +1,9 @@
+import { useSection } from '../site'
 import { useState, useEffect } from 'react'
 
 function WhatsAppButton() {
   const [visible, setVisible] = useState(false)
+  const sec = useSection('contact')
 
   // يظهر الزرار بعد ما تنزل 80% من ارتفاع الشاشة
   useEffect(() => {
@@ -15,7 +17,7 @@ function WhatsAppButton() {
 
   return (
     <a
-      href="https://wa.me/201039092343"
+      href={sec.whatsapp_url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

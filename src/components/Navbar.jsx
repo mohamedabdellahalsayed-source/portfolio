@@ -1,23 +1,24 @@
+import { useSection, useSections, asset } from '../site'
 import { useState, useEffect } from 'react'
 import { useLanguage } from '../context/useLanguage'
 
-const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Designs', href: '#designs' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Contact', href: '#contact' },
-]
 
 function Navbar() {
   const { language, setLanguage, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const contact = useSection('contact')
+  const hero = useSection('hero')
+  const sections = useSections()
+  const navLinks = sections.filter((s) => s.visible && s.nav_label).map((s) => ({
+    label: (language === 'ar' && s.nav_label_ar) || s.nav_label,
+    href: `#${s.key}`,
+  }))
 
   const handleDownload = () => {
-    const cvPath = `${import.meta.env.BASE_URL}Mohamed_Abdellah_CV.pdf`
+    const cvPath = asset(contact.cv_url)
     window.open(cvPath, '_blank')
+    if (cvPath.startsWith('http')) return
     const link = document.createElement('a')
     link.href = cvPath
     link.download = 'Mohamed_Abdellah_CV.pdf'
@@ -40,7 +41,7 @@ function Navbar() {
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
-  }, [])
+  }, [sections])
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 px-6 pt-3">
@@ -48,7 +49,7 @@ function Navbar() {
 
         {/* Logo */}
         <a href="#" className="text-base font-bold text-white cursor-pointer whitespace-nowrap">
-          Mohamed <span className="text-[#7F77DD]">Abdellah</span>
+          {hero.first_name} <span className="text-[#7F77DD]">{hero.last_name}</span>
         </a>
 
         {/* Nav Links */}

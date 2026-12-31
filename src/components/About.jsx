@@ -1,15 +1,22 @@
+import { useSection } from '../site'
+import { useItems } from '../useItems'
 import { useLanguage } from '../context/useLanguage'
 
-const services = ['Graphic Design', 'Front-End Development']
 
 function About() {
   const { t } = useLanguage()
+  const sec = useSection('about')
+  const hero = useSection('hero')
+  const services = (sec.services || []).map((x) => x.name)
+  const projectCount = useItems('projects').length
+  const designCount = useItems('designs').length
+  const certificateCount = useItems('certificates').length
 
   const stats = [
-    { label: t('Years Learning'), value: '1+' },
-    { label: t('Projects Shipped'), value: '6' },
-    { label: t('Designs Created'), value: '9' },
-    { label: t('Certificates'), value: '2' },
+    { label: t('Years Learning'), value: sec.years },
+    { label: t('Projects Shipped'), value: projectCount },
+    { label: t('Designs Created'), value: designCount },
+    { label: t('Certificates'), value: certificateCount },
   ]
 
   return (
@@ -22,10 +29,10 @@ function About() {
             {t('Who I am')}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl rtl:tracking-normal">
-            {t('About Me')}
+            {sec.title}
           </h2>
           <p className="mt-2 text-teal/70">
-            {t('Creative Digital Specialist')} — {services.map((s) => t(s)).join(' · ')}
+            {sec.role} — {services.map((s) => t(s)).join(' · ')}
           </p>
           <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-teal" aria-hidden="true" />
         </div>
@@ -35,25 +42,21 @@ function About() {
           <div className="rounded-2xl border border-teal/15 bg-teal/5 p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-4">
               <div>
-                <h3 className="font-display text-lg font-bold tracking-tight">Mohamed Abdellah</h3>
+                <h3 className="font-display text-lg font-bold tracking-tight">{hero.first_name} {hero.last_name}</h3>
                 <p className="mt-1 text-xs uppercase tracking-[0.22em] text-teal/70 rtl:tracking-normal">
-                  {t('Creative Digital Specialist')}
+                  {sec.role}
                 </p>
               </div>
             </div>
 
             <p className="text-sm leading-7 text-teal/80">
-              {t(
-                "Student at the Faculty of Science, Al-Azhar University, with a strong passion for frontend development and visual design. I enjoy turning ideas into real, working projects and I'm always looking for opportunities to learn and grow."
-              )}
+              {sec.bio}
             </p>
 
             <hr className="my-6 border-teal/15" />
 
             <p className="text-sm leading-7 text-teal/80">
-              {t(
-                "I've built a solid foundation in HTML, CSS, and JavaScript, and I'm now focused on React and Tailwind CSS to create clean, modern, and interactive web experiences — from small UI components to complete applications. Alongside coding, I design social media content and brand visuals."
-              )}
+              {sec.bio2}
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3">

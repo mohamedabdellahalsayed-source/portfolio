@@ -1,23 +1,27 @@
+import MoreLink from './MoreLink'
+import { useSection } from '../site'
 import { useLanguage } from '../context/useLanguage'
 
 import { useItems } from '../useItems'
 
-function Projects() {
+function Projects({ page }) {
   const { t } = useLanguage()
+  const sec = useSection('projects')
   const allProjects = useItems('projects')
+  const shown = page ? allProjects : allProjects.slice(0, 4)
 
 
   return (
     <section id="projects" className="reveal py-24 px-6 max-w-6xl mx-auto scroll-mt-20 bg-transparent">
       <h2 className="text-3xl font-bold text-white mb-4 text-center">
-        {t('My')} <span className="text-[#7F77DD]">{t('Projects')}</span>
+        {sec.title}
       </h2>
       <p className="text-gray-400 mb-12 text-center">
-        {t("A selection of things I've built while learning frontend development")}
+        {sec.subtitle}
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {allProjects.map((project) => (
+        {shown.map((project) => (
           <div key={project.id || project.title}
             className="bg-[#4a3278] border border-white/10 rounded-xl overflow-hidden hover:border-[#7F77DD] hover:-translate-y-1 transition duration-300">
             {project.image && (
@@ -54,6 +58,7 @@ function Projects() {
           </div>
         ))}
       </div>
+      {!page && allProjects.length > 4 && <MoreLink section="projects" />}
     </section>
   )
 }
