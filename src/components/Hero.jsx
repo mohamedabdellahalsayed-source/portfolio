@@ -72,10 +72,10 @@ function Hero({ ready }) {
 
         <div className="flex justify-center gap-4">
           <a href="#projects" className="bg-[#7F77DD] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#534AB7] transition">
-            {t('View My Work')}
+            {sec.work_button || t('View My Work')}
           </a>
           <a href="#contact" className="border border-[#7F77DD] text-[#AFA9EC] px-6 py-3 rounded-lg font-medium hover:bg-[#7F77DD]/10 transition">
-            {t('Contact Me')}
+            {sec.contact_button || t('Contact Me')}
           </a>
         </div>
       </div>

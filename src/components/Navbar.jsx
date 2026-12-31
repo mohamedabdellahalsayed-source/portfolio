@@ -9,6 +9,7 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState('')
   const contact = useSection('contact')
   const hero = useSection('hero')
+  const header = useSection('header')
   const sections = useSections()
   const navLinks = sections.filter((s) => s.visible && s.nav_label).map((s) => ({
     label: (language === 'ar' && s.nav_label_ar) || s.nav_label,
@@ -49,7 +50,7 @@ function Navbar() {
 
         {/* Logo */}
         <a href="#" className="text-base font-bold text-white cursor-pointer whitespace-nowrap">
-          {hero.first_name} <span className="text-[#7F77DD]">{hero.last_name}</span>
+          {header.logo_first || hero.first_name} <span className="text-[#7F77DD]">{header.logo_last || hero.last_name}</span>
         </a>
 
         {/* Nav Links */}
@@ -88,9 +89,9 @@ function Navbar() {
           {/* CV Button */}
           <button
             onClick={handleDownload}
-            className="hidden sm:inline-block bg-[#7F77DD] text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-[#534AB7] transition whitespace-nowrap"
+            className="hidden sm:inline-block bg-[#7F77DD] text-white px-6 py-2 rounded-full text-base font-bold hover:bg-[#534AB7] transition whitespace-nowrap"
           >
-            CV
+            {header.cv_label || 'CV'}
           </button>
 
           {/* Hamburger */}
@@ -126,7 +127,7 @@ function Navbar() {
             onClick={() => { handleDownload(); setMenuOpen(false) }}
             className="bg-[#7F77DD] text-white px-5 py-2.5 rounded-lg font-medium hover:bg-[#534AB7] transition mt-2"
           >
-            CV
+            {header.cv_label || 'CV'}
           </button>
         </div>
       )}

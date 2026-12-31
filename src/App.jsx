@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import Intro from './components/Intro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -12,11 +12,12 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import WhatsAppButton from './components/WhatsAppButton'
 import TopoBackground from './components/TopoBackground'
-import Admin from './pages/Admin'
 import { supabase } from './supabase'
 import { SiteContext, useSection, asset } from './site'
 import { useLanguage } from './context/useLanguage'
 import fallback from './fallback.json'
+
+const Admin = lazy(() => import('./pages/Admin'))
 
 const components = {
   about: About, skills: Skills, projects: Projects, designs: Designs,
@@ -39,6 +40,14 @@ function CustomSection({ id }) {
       )}
     </section>
   )
+}
+
+function colorProps(s) {
+  const c = s?.colors || {}
+  return {
+    className: ['bg', 'text', 'accent'].filter((k) => c[k]).map((k) => `has-${k}`).join(' '),
+    style: { '--bg': c.bg, '--text': c.text, '--accent': c.accent },
+  }
 }
 
 function App() {
@@ -72,22 +81,19 @@ function App() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('revealed')),
-      { threshold: 0.05 }
+      { threshold: 0 }
     )
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [isAdmin, sections, page])
 
-  if (isAdmin) return <Admin />
+  if (isAdmin) return <Suspense fallback={null}><Admin /></Suspense>
 
   function renderSection(s) {
     const Section = components[s.key]
-    const c = s.colors || {}
-    const classes = ['bg', 'text', 'accent'].filter((k) => c[k]).map((k) => `has-${k}`).join(' ')
 
     return (
-      <div key={s.key} className={classes}
-        style={{ '--bg': c.bg, '--text': c.text, '--accent': c.accent }}>
+      <div key={s.key} {...colorProps(s)}>
         {s.key === 'hero' ? <Hero ready={!showIntro} />
           : Section ? <Section page={Boolean(page)} />
           : <CustomSection id={s.key} />}
@@ -95,7 +101,9 @@ function App() {
     )
   }
 
+  const visible = sections.filter((s) => s.visible && s.key !== 'header')
   const pageSection = sections.find((s) => s.key === page)
+  const footer = visible.find((s) => s.key === 'footer')
 
   return (
     <SiteContext.Provider value={sections}>
@@ -106,19 +114,26 @@ function App() {
 
         <div className="relative z-10">
           {showIntro && <Intro onDone={closeIntro} />}
-          <Navbar key={page || 'home'} />
+          <div {...colorProps(sections.find((s) => s.key === 'header'))}>
+            <Navbar key={page || 'home'} />
+          </div>
 
           {pageSection ? (
-            <main className="min-h-screen pt-24">
-              <div className="px-6">
-                <a href={`#${page}`} className="text-white underline">
-                  {language === 'ar' ? 'رجوع' : 'Back'}
-                </a>
-              </div>
-              {renderSection(pageSection)}
-            </main>
+            <>
+              <main className="all-page min-h-screen pt-24">
+                <div className="mx-auto max-w-6xl px-6 pt-4">
+                  <a href={`#${page}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#7F77DD] px-6 py-3 font-bold text-white transition hover:bg-[#534AB7]">
+                    <span aria-hidden="true">{language === 'ar' ? '→' : '←'}</span>
+                    {language === 'ar' ? 'رجوع' : 'Back'}
+                  </a>
+                </div>
+                {renderSection(pageSection)}
+              </main>
+              {footer && renderSection(footer)}
+            </>
           ) : (
-            sections.filter((s) => s.visible).map(renderSection)
+            visible.map(renderSection)
           )}
 
           <BackToTop />

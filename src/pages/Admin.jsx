@@ -7,9 +7,12 @@ import { supabase } from "../supabase";
 const pageFields = [["title", "Title", "bi"], ["subtitle", "Subtitle", "biarea"]];
 
 const schemas = {
+  header: [["logo_first", "Logo first word", "bi"], ["logo_last", "Logo second word", "bi"],
+    ["cv_label", "CV button text", "bi"]],
   hero: [
     ["first_name", "First name", "bi"], ["last_name", "Last name", "bi"],
     ["subtitle", "Subtitle", "biarea"],
+    ["work_button", "First button text", "bi"], ["contact_button", "Second button text", "bi"],
     ["image_url", "Photo (transparent PNG)", "file"],
     ["effect_url", "Hover effect photo", "file"],
     ["github", "GitHub URL"], ["linkedin", "LinkedIn URL"], ["facebook", "Facebook URL"],
@@ -18,6 +21,7 @@ const schemas = {
     ["title", "Title", "bi"], ["role", "Job title", "bi"],
     ["bio", "About you (1)", "biarea"], ["bio2", "About you (2)", "biarea"],
     ["years", "Years learning"],
+    ["availability", "Availability text", "biarea"], ["button", "Button text", "bi"],
     ["services", "Services", "list", ["name", "name_ar"]],
   ],
   skills: [...pageFields, ["groups", "Skill groups", "groups"]],
@@ -178,7 +182,7 @@ function SectionEditor({ section, reload, onDeleted }) {
     <div className="space-y-6">
       <div className={`${card} space-y-4`}>
         <h3 className="text-lg font-bold">Content</h3>
-        {section.kind !== "hero" && section.kind !== "footer" && (
+        {!["hero", "footer", "header"].includes(section.kind) && (
           <Fields fields={[["nav_label", "Menu name"], ["nav_label_ar", "Menu name (عربي)"]]}
             values={draft} onChange={(k, v) => setDraft((d) => ({ ...d, [k]: v }))} />
         )}
@@ -296,7 +300,7 @@ function Items({ section }) {
 }
 
 function NewSection({ sections, close, done }) {
-  const places = sections.filter((s) => s.kind !== "footer");
+  const places = sections.filter((s) => !["footer", "header"].includes(s.kind));
   const [name, setName] = useState("");
   const [nameAr, setNameAr] = useState("");
   const [after, setAfter] = useState(places[places.length - 1].key);

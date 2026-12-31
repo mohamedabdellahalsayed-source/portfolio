@@ -91,7 +91,7 @@ function About() {
                       aria-hidden="true"
                       className="inline-block text-teal/50 transition-colors duration-300 group-hover:text-teal rtl:-scale-x-100"
                     >
-                      ↗
+                      ↗︎
                     </span>
                   </li>
                 ))}
@@ -99,21 +99,21 @@ function About() {
             </div>
 
             {/* كارت معكوس: تيل بنص كريمي */}
-            <div className="rounded-2xl bg-teal p-6 text-cream sm:p-8">
-              <p className="flex items-start gap-3 text-sm leading-7 text-cream/80">
+            <div className="rounded-2xl border border-white p-6 text-white sm:p-8">
+              <p className="flex items-start gap-3 text-xl leading-9 text-white">
                 <span
                   aria-hidden="true"
-                  className="mt-2.5 h-2.5 w-2.5 flex-none animate-pulse rounded-full bg-cream"
+                  className="mt-2.5 h-2.5 w-2.5 flex-none animate-pulse rounded-full bg-white"
                 />
                 <span>
-                  {t('Available for opportunities')} — {t('Based in Egypt')}, {t('working worldwide')}.
+                  {sec.availability || `${t('Available for opportunities')} — ${t('Based in Egypt')}, ${t('working worldwide')}.`}
                 </span>
               </p>
               <a
                 href="#contact"
-                className="mt-5 inline-flex items-center justify-center rounded-xl bg-cream px-5 py-2.5 text-sm font-semibold text-teal transition duration-200 hover:-translate-y-0.5 hover:bg-cream/90"
+                className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#7F77DD] px-8 py-4 text-lg font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#534AB7]"
               >
-                {t('Contact Me')}
+                {sec.button || t('Contact Me')}
               </a>
             </div>
           </div>
